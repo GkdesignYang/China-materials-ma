@@ -38,7 +38,7 @@
       #matSearch {font-size:16px}
     }
   </style>
-</head>
+<link rel="stylesheet" href="assets/studio.css"><script src="assets/shared.js"></script></head>
 <body class="min-h-screen overflow-x-hidden">
   <!-- Mobile Backdrop -->
   <div id="mobileBackdrop" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
@@ -51,7 +51,7 @@
           <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold tracking-wider bg-[#225458] text-[#bfe3e5]">CHINA · 全国版</span>
           <button id="closeSidebarBtn" type="button" class="lg:hidden text-white/70 hover:text-white text-lg leading-none px-1">&times;</button>
         </div>
-        <h1 class="mt-2 text-lg font-bold text-white tracking-tight">全国材料采购图鉴</h1>
+        <h1 class="mt-2 text-lg font-bold text-white tracking-tight">建筑材料采购平台</h1>
         <p class="text-xs text-[#95b5b8] mt-0.5">7大核心产区 · 232项深化库（含50项新材料）</p>
       </div>
 
@@ -126,14 +126,14 @@
         <section id="view-materials" class="space-y-5">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <span class="text-xs font-semibold tracking-widest text-[#0f6268] uppercase">CHINA NATIONAL MATERIALS CATALOG</span>
-              <h2 class="text-2xl lg:text-3xl font-bold text-[#132e31] mt-1">全国装饰材料采购图鉴</h2>
-              <p class="text-sm text-[#526568] mt-1">覆盖华南、华东、福建、山东、华北、华中、西南及东北西北7大产区，覆盖232项三档询源（含18项新型饰面表皮与32项高科技新材料）、173家核验供应商与全国采购SOP。</p>
+              <span class="text-xs font-semibold tracking-widest text-[#0f6268] uppercase">02　 /　 MATERIAL LIBRARY</span>
+              <h2 class="text-2xl lg:text-3xl font-bold text-[#132e31] mt-1">材料样本库</h2>
+              <p class="text-sm mt-1">按系统、地区和预算筛选材料。打开技术卡，可对比品牌、查施工节点并录入项目报价。</p>
             </div>
           </div>
 
           <!-- 5 KPI Cards -->
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div class="metrics">
             <div class="bg-white rounded-xl border border-[#dce5e6] p-4">
               <div class="text-xs text-[#526568]">材料子项</div>
               <div class="text-2xl font-bold text-[#132e31] mt-1" id="kpiMaterials">232</div>
@@ -150,7 +150,7 @@
               <div class="text-[11px] text-[#526568] mt-0.5">每项 高≥6 / 中≥11 / 经济≥16</div>
             </div>
             <div class="bg-white rounded-xl border border-[#dce5e6] p-4">
-              <div class="text-xs text-[#526568]">全国核验供应商</div>
+              <div class="text-xs text-[#526568]">供应商与品牌</div>
               <div class="text-2xl font-bold text-[#0f6268] mt-1" id="kpiSuppliers">173</div>
               <div class="text-[11px] text-[#526568] mt-0.5">含35家全国龙头及新材料厂</div>
             </div>
@@ -205,6 +205,7 @@
           </div>
 
           <!-- 3-Column Materials Grid -->
+          <div class="actions"><button id="cases">工程案例</button><button id="compareNow">选择材料比价</button><button onclick="switchView('shortlist')">项目预算 →</button></div>
           <div id="materialsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
         </section>
 
@@ -271,8 +272,8 @@
         <section id="view-suppliers" class="hidden space-y-5">
           <div>
             <span class="text-xs font-semibold tracking-widest text-[#0f6268] uppercase">VERIFIED NATIONAL SUPPLIER DIRECTORY</span>
-            <h2 class="text-2xl font-bold text-[#132e31] mt-1">全国已核验品牌与厂家名录（<span id="suppTotalHeader">173</span> 家）</h2>
-            <p class="text-sm text-[#526568] mt-1">整合原珠三角124家名录 + 新增35家全国龙头及高科技新材料企业，均附可核对官网与公开业务电话。</p>
+            <h2 class="text-2xl font-bold text-[#132e31] mt-1">供应商与品牌名录（<span id="suppTotalHeader">173</span> 家）</h2>
+            <p class="text-sm mt-1">角色按原库文字初分，网页查阅与人工核验分开记录。证据等级描述资料完整度，签约前请另核资质与授权。</p>
           </div>
           <div class="bg-white rounded-xl border border-[#dce5e6] p-4 space-y-3">
             <div class="flex flex-wrap gap-3">
@@ -284,6 +285,7 @@
             </div>
             <div class="text-xs text-[#526568]">共匹配 <strong id="suppResultCount" class="text-[#132e31]">173</strong> 家供应商</div>
           </div>
+          <div class="actions"><select id="role" aria-label="供货角色"><option value="">全部供货角色</option><option>生产厂家</option><option>品牌运营线索</option><option>品牌运营商</option><option>代理 / 经销</option><option>角色待核</option></select><select id="trust" aria-label="证据等级"><option value="">全部证据等级</option><option>人工核验记录</option><option>原库有核查记录</option><option>资料待复核</option></select></div>
           <div id="suppliersGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
         </section>
 
@@ -352,7 +354,7 @@
             </div>
           </div>
 
-          <div id="shortlistContainer" class="space-y-3"></div>
+          <p class="explain">采购量 = 工程量 × (1 + 损耗率)。未报价时按参考价和地区系数估算，已填写的到场报价直接计入，不重复加收运费。仅估材料费。</p><div id="shortlistContainer" class="space-y-3"></div>
         </section>
       </main>
     </div>
@@ -391,7 +393,7 @@
       if (k2) SUPPLIER_BY_NAME[k2] = s;
     });
 
-    // Build brand -> HD image pages lookup from 1,015 brand_images records
+    // Build brand -> HD image pages lookup from 1,041 brand_images records
     const BRAND_HD_IMGS = {};
     (DB.brand_images || []).forEach(bi => {
       const b = (bi.brand || "").trim();
@@ -441,7 +443,7 @@
     } catch (e) {}
 
     function saveShortlist() {
-      try { localStorage.setItem("cn_materials_shortlist_v1", JSON.stringify(state.shortlist)); } catch (e) { showToast("无法保存到浏览器，请及时导出清单"); }
+      persist();
       updateShortlistBadges();
     }
 
@@ -464,7 +466,7 @@
     function downloadCSV(filename, headers, rows) {
       const csvLines = [headers.map(h => `"${String(h).replace(/"/g, '""')}"`).join(",")];
       rows.forEach(r => {
-        csvLines.push(r.map(v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`).join(","));
+        csvLines.push(r.map(v => `"${String(v == null ? "" : v).replace(/^([=+@-])/, "’$1").replace(/"/g, '""')}"`).join(","));
       });
       const blob = new Blob(["﻿" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -530,6 +532,8 @@
 
     function switchView(viewName) {
       state.view = viewName;
+      window.scrollTo(0,0);
+      for(const id of ["Materials","Suppliers","Electrical"])el("export"+id+"Btn").hidden=id.toLowerCase()!==viewName;
       ["materials", "hubs", "electrical", "suppliers", "series", "shortlist"].forEach(v => {
         document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
       });
@@ -540,7 +544,7 @@
         materials: "材料总览 · " + (state.matSystem || "全部20大系统"),
         hubs: "全国产区、采购流程SOP与国标库",
         electrical: "全国电气与照明选型库",
-        suppliers: "全国已核验品牌与厂家名录",
+        suppliers: "供应商与品牌名录",
         series: "可回查产品系列与官方型录",
         shortlist: "我的选材与跨区询价清单"
       };
@@ -593,7 +597,7 @@
         return;
       }
       grid.innerHTML = list.map(m => {
-        const starred = !!state.shortlist[m.code];
+        const starred = Object.hasOwn(state.shortlist,m.code);
         const topHub = (m.national_hubs || "").split("、").slice(0, 2).join(" · ");
         const brands = (m.mid_brands || m.high_brands || "").split("/").slice(0, 3).map(b => b.trim()).filter(Boolean);
         return `
@@ -641,7 +645,7 @@
     function renderModalContent(m) {
       document.getElementById("modalMeta").textContent = `${m.system} · 编号 ${m.code} · ${m.price_scope || "材料/预算估算"}`;
       document.getElementById("modalTitle").textContent = m.name;
-      const starred = !!state.shortlist[m.code];
+      const starred = Object.hasOwn(state.shortlist,m.code);
       const starBtn = document.getElementById("modalStarBtn");
       starBtn.textContent = starred ? "★ 已在选材清单" : "☆ 加入选材清单";
       starBtn.className = starred
@@ -655,6 +659,7 @@
       const relatedSeries = DB.series.filter(s => s.codes.split(/[,，\s]+/).includes(m.code));
 
       document.getElementById("modalBody").innerHTML = `
+        <div class="actions"><button class="primary" data-versus="${m.code}">品牌对比与报价</button><button data-node="${m.code}">施工节点</button><button data-photo="${m.code}">图片与来源</button><button data-budget>项目清单 →</button></div>
         <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
           <div class="md:col-span-5 space-y-2">
             <div class="rounded-xl overflow-hidden border border-[#dce5e6] bg-[#eef3f3] aspect-[16/10]">
@@ -717,8 +722,8 @@
                 <div class="rounded-xl border border-[#dce5e6] p-3.5 bg-[#fafcfc] flex flex-col justify-between gap-2 text-xs">
                   <div class="space-y-1.5">
                     <div class="flex items-start justify-between gap-2">
-                      <div class="font-bold text-sm text-[#132e31]">${esc(c.brand)}</div>
-                      <span class="px-1.5 py-0.5 rounded text-[10px] shrink-0 ${matchedSupp ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}">${matchedSupp ? "官网电话已核" : esc(c.evidence)}</span>
+                      <div><b>${esc(c.brand)}</b> <button class="out" data-pick="${m.candidates.indexOf(c)}" data-code="${m.code}">加入对比 ＋</button></div>
+                      <span class="px-1.5 py-0.5 rounded text-[10px] shrink-0 ${matchedSupp ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}">${matchedSupp ? esc(matchedSupp["核查状态"]) : esc(c.evidence)}</span>
                     </div>
                     ${(() => {
                       const hdList = BRAND_HD_IMGS[c.brand] || [];
@@ -862,6 +867,8 @@
     function filterSuppliers() {
       const q = state.suppQuery.trim().toLowerCase();
       return DB.suppliers.filter(s => {
+        if (el("role").value && !supplierRoles(s).includes(el("role").value)) return false;
+        if (el("trust").value && trust(s)!==el("trust").value) return false;
         if (state.suppRegion && s["所属大区"] !== state.suppRegion) return false;
         if (q) {
           const hay = Object.values(s).join(" ").toLowerCase();
@@ -901,7 +908,7 @@
               <h3 class="text-sm font-bold text-[#132e31]">${esc(s["企业或品牌"])}</h3>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#e6f2f2] text-[#0f6268] shrink-0">${esc(s["所属大区"])}</span>
             </div>
-            <div class="text-[#526568]">${esc(s["地区及业务入口"])} · ${esc(s["供货角色"])}</div>
+            ${supplierBadge(s)}<div class="text-[#526568]">${esc(s["地区及业务入口"])} · ${esc(s["供货角色"])}</div>
             <div class="font-semibold text-[#0f6268]">☎ ${esc(s["公开业务电话"])}</div>
             <div class="text-[#2d3f41] line-clamp-2"><strong>关联材料：</strong>${esc(s["全部已关联材料"])}</div>
             <div class="text-[#526568] line-clamp-2"><strong>询价产品：</strong>${esc(s["适合询价的产品"])}</div>
@@ -954,11 +961,11 @@
     }
 
     function toggleShortlist(code) {
-      if (state.shortlist[code]) {
+      if (Object.hasOwn(state.shortlist,code)) {
         delete state.shortlist[code];
         showToast("已从选材清单移除 " + code);
       } else {
-        state.shortlist[code] = 100;
+        state.shortlist[code] = 1;
         showToast("已加入选材清单 " + code);
       }
       saveShortlist();
@@ -970,62 +977,17 @@
       }
     }
 
-    function renderShortlist() {
-      const codes = Object.keys(state.shortlist);
-      const container = document.getElementById("shortlistContainer");
-      const factor = state.projectFactor;
-      if (!codes.length) {
-        document.getElementById("shortlistBudgetRange").textContent = "¥0 – ¥0";
-        container.innerHTML = `<div class="bg-white rounded-xl border border-[#dce5e6] p-10 text-center text-sm text-[#526568]">当前选材清单为空。请前往「材料总览」点击任意材料右上角的 ☆ 星标添加。</div>`;
-        return;
-      }
-      let sumLow = 0, sumHigh = 0;
-      container.innerHTML = codes.map(code => {
-        const m = DB.materials.find(x => x.code === code);
-        if (!m) return "";
-        const qty = Number(state.shortlist[code]) || 0;
-        const low = (Number(m.price_low) || 0) * factor * qty;
-        const high = (Number(m.price_high) || 0) * factor * qty;
-        sumLow += low;
-        sumHigh += high;
-        return `
-          <div class="bg-white rounded-xl border border-[#dce5e6] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div class="flex items-center gap-3 min-w-0">
-              ${m.img ? `<img src="${m.img}" alt="${esc(m.name)}" class="w-16 h-12 rounded-lg object-cover shrink-0 border border-[#dce5e6]" />` : ""}
-              <div class="min-w-0">
-                <div class="text-xs text-[#0f6268] font-semibold">${esc(m.code)} · ${esc(m.system)}</div>
-                <div class="text-sm font-bold text-[#132e31] truncate">${esc(m.name)}</div>
-                <div class="text-xs text-[#526568]">基准价：${esc(m.price_text)} · 产区：${esc((m.national_hubs || "").split("、")[0])}</div>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-3 shrink-0">
-              <div class="flex items-center gap-1.5 text-xs">
-                <span class="text-[#526568]">预估工程量</span>
-                <input type="number" min="0" step="any" data-qty-code="${esc(code)}" value="${qty}" class="w-24 px-2 py-1.5 rounded-lg border border-[#cbd8da] text-right font-semibold text-[#132e31]" />
-                <span class="text-[#526568]">${esc(m.unit || "单位")}</span>
-              </div>
-              <div class="text-right min-w-[130px]">
-                <div class="text-[11px] text-[#526568]">估算小计</div>
-                <div data-subtotal class="text-sm font-bold text-[#0f6268]">¥${Math.round(low).toLocaleString()} – ¥${Math.round(high).toLocaleString()}</div>
-              </div>
-              <button type="button" data-remove-code="${esc(code)}" class="px-2.5 py-1.5 rounded-lg text-xs border border-rose-200 text-rose-700 hover:bg-rose-50">移除</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-      document.getElementById("shortlistBudgetRange").textContent = `¥${Math.round(sumLow).toLocaleString()} – ¥${Math.round(sumHigh).toLocaleString()}`;
-    }
-
-    // ── Event Wiring ──
     document.addEventListener("DOMContentLoaded", () => {
+      startStudio();
       initNavigation();
       updateShortlistBadges();
       renderMaterials();
 
       openMaterialModal(new URLSearchParams(location.search).get("code"));
       document.addEventListener("keydown", event => {
-        if (event.key === "Escape") document.getElementById("closeModalBtn").click();
+        if (event.key === "Escape" && !el("sheet").open) document.getElementById("closeModalBtn").click();
       });
+      routeStudio();
       // Sidebar main views
       document.getElementById("mainNav").addEventListener("click", e => {
         const btn = e.target.closest(".nav-btn");
@@ -1154,6 +1116,7 @@
       document.getElementById("suppSearch").addEventListener("input", e => { state.suppQuery = e.target.value; renderSuppliers(); });
       document.getElementById("suppRegionFilter").addEventListener("change", e => { state.suppRegion = e.target.value; renderSuppliers(); });
       document.getElementById("suppResetBtn").addEventListener("click", () => {
+        el("role").value=el("trust").value="";
         state.suppQuery = ""; state.suppRegion = "";
         document.getElementById("suppSearch").value = "";
         document.getElementById("suppRegionFilter").value = "";
@@ -1162,47 +1125,6 @@
 
       // Series search
       document.getElementById("seriesSearch").addEventListener("input", e => { state.seriesQuery = e.target.value; renderSeries(); });
-
-      // Shortlist controls
-      document.getElementById("projectRegionSelect").addEventListener("change", e => {
-        state.projectFactor = Number(e.target.value) || 1.0;
-        renderShortlist();
-      });
-      document.getElementById("shortlistContainer").addEventListener("change", e => {
-        if (e.target.matches("[data-qty-code]")) e.target.value = state.shortlist[e.target.dataset.qtyCode];
-      });
-      document.getElementById("shortlistContainer").addEventListener("input", e => {
-        const inp = e.target.closest("[data-qty-code]");
-        if (inp) {
-          state.shortlist[inp.dataset.qtyCode] = Math.max(0, Number(inp.value) || 0);
-          saveShortlist();
-          // Keep the active input mounted so typing and decimal entry retain focus.
-          let low = 0, high = 0;
-          for (const m of DB.materials) {
-            const units = (state.shortlist[m.code] || 0) * state.projectFactor;
-            const l = units * (Number(m.price_low) || 0);
-            const h = units * (Number(m.price_high) || 0);
-            low += l;
-            high += h;
-            if (m.code === inp.dataset.qtyCode) {
-              inp.closest("#shortlistContainer > div").querySelector("[data-subtotal]").textContent =
-                `¥${Math.round(l).toLocaleString()} – ¥${Math.round(h).toLocaleString()}`;
-            }
-          }
-          document.getElementById("shortlistBudgetRange").textContent =
-            `¥${Math.round(low).toLocaleString()} – ¥${Math.round(high).toLocaleString()}`;
-        }
-      });
-      document.getElementById("shortlistContainer").addEventListener("click", e => {
-        const rem = e.target.closest("[data-remove-code]");
-        if (rem) toggleShortlist(rem.dataset.removeCode);
-      });
-      document.getElementById("clearShortlistBtn").addEventListener("click", () => {
-        state.shortlist = {};
-        saveShortlist();
-        renderShortlist();
-        showToast("已清空选材清单");
-      });
 
       // CSV Exports
       document.getElementById("exportMaterialsBtn").addEventListener("click", () => {
@@ -1216,8 +1138,8 @@
       document.getElementById("exportSuppliersBtn").addEventListener("click", () => {
         downloadCSV(
           "全国装饰材料供应商名录.csv",
-          ["企业或品牌", "所属大区", "地区及业务入口", "供货角色", "公开业务电话", "官网", "关联材料", "核查状态"],
-          filterSuppliers().map(s => [s["企业或品牌"], s["所属大区"], s["地区及业务入口"], s["供货角色"], s["公开业务电话"], s["官网或企业网站"], s["全部已关联材料"], s["核查状态"]])
+          ["企业或品牌", "所属大区", "地区及业务入口", "供货角色", "公开业务电话", "官网", "关联材料", "核查状态","供货分类","证据等级","网页查阅日期","人工核验日期","核验依据"],
+          filterSuppliers().map(s => [s["企业或品牌"], s["所属大区"], s["地区及业务入口"], s["供货角色"], s["公开业务电话"], s["官网或企业网站"], s["全部已关联材料"], s["核查状态"],supplierRoles(s).join("/"),trust(s),s["网页查阅日期"],record(s).date,record(s).note])
         );
       });
       document.getElementById("exportElectricalBtn").addEventListener("click", () => {
@@ -1227,22 +1149,7 @@
           filterElectrical().map(e => [e["编号"], e["类别"], e["选型项"], e["适用场景"], e["询价及送审规格"], e["验样及交付核对"], e["品牌候选"], e["公开电话"]])
         );
       });
-      document.getElementById("exportShortlistBtn").addEventListener("click", () => {
-        const codes = Object.keys(state.shortlist);
-        if (!codes.length) { showToast("选材清单为空，请先添加材料"); return; }
-        const factor = state.projectFactor;
-        const rows = codes.map(code => {
-          const m = DB.materials.find(x => x.code === code);
-          const qty = Number(state.shortlist[code]) || 0;
-          return [m.code, m.system, m.name, qty, m.unit, m.price_text, Math.round((Number(m.price_low)||0)*factor*qty), Math.round((Number(m.price_high)||0)*factor*qty), m.high_brands, m.mid_brands, m.eco_brands, m.national_hubs];
-        });
-        downloadCSV(
-          "全国项目选材询价清单.csv",
-          ["编号", "系统", "材料子项", "预估工程量", "单位", "参考单价", "估算下限(元)", "估算上限(元)", "高档候选", "中档候选", "经济档候选", "全国核心产区"],
-          rows
-        );
-      });
     });
   </script>
-</body>
+<dialog id="sheet"></dialog><script src="assets/studio.js"></script></body>
 </html>
