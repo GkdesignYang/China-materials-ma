@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>全国装饰材料采购地图索引 · China Decorative Materials Map Index (全量同步版)</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="./assets/ui.css">
+  <link rel="stylesheet" href="./assets/leaflet.css" />
+  <script src="./assets/leaflet.js"></script>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Inter", sans-serif;
@@ -41,7 +41,7 @@
       overflow: hidden;
       box-shadow: 0 12px 28px rgba(19, 46, 49, 0.25);
     }
-    .leaflet-popup-content { margin: 0; width: 325px !important; }
+    .leaflet-popup-content { margin: 0; width: min(325px, 85vw) !important; }
     .hub-marker {
       width: 22px; height: 22px;
       background: #132e31;
@@ -52,6 +52,22 @@
       display: flex; align-items: center; justify-content: center;
     }
     .hub-marker-inner { width: 7px; height: 7px; background: #fbbf24; border-radius: 999px; }
+  
+    #map,#leftPanel {height:calc(100dvh - 58px)!important;min-height:0}
+    #leftPanel {overflow:auto}
+    #pointsList {min-height:185px}
+    #layers:not([open]) {width:auto;padding:8px 12px}
+    #networkHint {position:absolute;bottom:24px;left:10px;z-index:401;font-size:12px;background:white;padding:5px 10px;border-radius:6px}
+    .related {max-height:110px;overflow:auto;margin:6px 0}
+    .related a {display:block;padding:5px;background:#edf7f5;margin:2px;color:#095e5a}
+    @media(max-width:760px){
+      #leftPanel {position:absolute;inset:0;width:100%}
+      header {padding:0 6px!important;gap:3px!important}
+      header>div:first-child>div {display:none}
+      header>div:last-child {gap:3px!important}
+      header button,header a {padding:9px 5px!important;font-size:11px!important}
+      #searchInput {font-size:16px}
+    }
   </style>
 </head>
 <body class="overflow-hidden">
@@ -93,7 +109,7 @@
         </div>
 
         <div>
-          <div class="text-[10px] font-semibold text-[#526568] mb-1">热门产品类别一键搜全量厂家（每项含高/中/经济33家）：</div>
+          <div class="text-[10px] font-semibold text-[#526568] mb-1">热门产品 · 可组合搜索，如「佛山 岩板」</div>
           <div class="flex flex-wrap gap-1" id="productQuickChips">
             <button type="button" data-prodq="玻璃隔断" class="prod-chip px-2 py-0.5 rounded bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-[11px] font-semibold">玻璃隔断</button>
             <button type="button" data-prodq="微水泥" class="prod-chip px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-[11px] font-semibold">微水泥/艺术表皮</button>
@@ -139,7 +155,7 @@
           </select>
         </div>
         <select id="productSelect" class="w-full px-2 py-1.5 text-xs rounded-lg border border-[#c7d6d8] bg-white focus:outline-none focus:border-[#0f6268]">
-          <option value="">按 232 项细分产品精准列出全部 33 家分档厂家...</option>
+          <option value="">按材料编号筛选关联点位（232 项）</option>
         </select>
 
         <div class="flex flex-wrap gap-1" id="quickJumpBar">
@@ -164,8 +180,8 @@
     <div class="flex-1 relative min-w-0">
       <div id="map"></div>
 
-      <div class="absolute top-3 right-3 z-[400] bg-white/95 backdrop-blur rounded-xl border border-[#cfdcdc] shadow-lg p-3 w-52 space-y-2 text-xs">
-        <div class="font-bold text-[#132e31] text-[11px] uppercase tracking-wider">底图与双语注记</div>
+      <details id="layers" class="absolute top-3 right-3 z-[400] bg-white/95 backdrop-blur rounded-xl border border-[#cfdcdc] shadow-lg p-3 w-52 space-y-2 text-xs">
+        <summary class="font-bold cursor-pointer">图层与图例</summary>
         <div class="grid grid-cols-3 gap-1" id="basemapSwitch">
           <button type="button" data-base="street" class="base-btn py-1 rounded text-[11px] font-semibold bg-[#132e31] text-white">街道乡镇</button>
           <button type="button" data-base="gray" class="base-btn py-1 rounded text-[11px] font-semibold bg-[#eef3f3] text-[#526568]">行政浅灰</button>
@@ -181,7 +197,8 @@
           <div class="flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-sm bg-[#d97706]"></span><span>经销渠道 Dealer/HQ</span></div>
           <div class="flex items-center gap-2 font-semibold text-purple-800"><span class="inline-block w-4 h-4 rounded-full border-[2.5px] border-purple-600 bg-purple-400/25 shrink-0"></span><span>新材料/新饰面 New Mat.</span></div>
         </div>
-      </div>
+      </details>
+      <span id="networkHint" hidden>底图加载失败 · 点位与列表仍可查询</span>
     </div>
   </div>
 
@@ -199,11 +216,11 @@
       "木地板": ["木地板", "实木地板", "强化木地板", "复合地板", "03.01", "03.02", "03.03"],
       "办公家具": ["工位", "会议桌", "办公椅", "班台", "文件柜", "家具", "14.01", "14.02", "14.03"],
       "防水涂料": ["防水", "乳胶漆", "涂料", "砂浆", "09.01", "15.05"],
-      "微水泥": ["微水泥", "夯土", "石灰基", "艺术漆", "16.01", "16.10"],
-      "软瓷": ["软瓷", "柔性石材", "MCM", "16.02"],
-      "冰火板": ["冰火板", "洁净板", "无机预涂", "16.03"],
-      "UHPC": ["UHPC", "GRG", "GRC", "清水混凝土", "16.07", "16.08"],
-      "新表皮": ["16.01", "16.02", "16.03", "16.04", "16.05", "16.06", "16.07", "16.08", "16.09", "16.10", "16.11", "16.12", "16.13", "16.14", "16.15", "16.16", "16.17", "16.18"]
+      "微水泥": ["微水泥", "夯土", "石灰基", "艺术漆", "20.01", "20.10"],
+      "软瓷": ["软瓷", "柔性石材", "MCM", "20.02"],
+      "冰火板": ["冰火板", "洁净板", "无机预涂", "20.03"],
+      "uhpc": ["UHPC", "GRG", "GRC", "清水混凝土", "20.07", "20.08"],
+      "新表皮": ["20.01", "20.02", "20.03", "20.04", "20.05", "20.06", "20.07", "20.08", "20.09", "20.10", "20.11", "20.12", "20.13", "20.14", "20.15", "20.16", "20.17", "20.18"]
     };
 
     const state = {
@@ -246,7 +263,7 @@
       map = L.map("map", {
         center: [31.5, 111.5],
         zoom: 5,
-        minZoom: 4,
+        minZoom: 3,
         maxZoom: 17,
         preferCanvas: true,
         zoomControl: true
@@ -272,6 +289,10 @@
       );
 
       baseLayers = { street: streetLayer, gray: grayGroup, topo: topoLayer };
+      for (const layer of [streetLayer, topoLayer, ...grayGroup.getLayers()]) {
+        layer.on("tileerror", () => document.getElementById("networkHint").hidden = false);
+        layer.on("tileload", () => document.getElementById("networkHint").hidden = true);
+      }
       streetLayer.addTo(map);
 
       markersLayer = L.layerGroup().addTo(map);
@@ -318,36 +339,25 @@
       });
     }
 
+    const searchIndex = new Map(MAP_DB.points.map(p => [p.id, [
+      p.name, p.brand, p.prov_zh, p.prov_en, p.city_zh, p.city_en,
+      p.town_zh, p.town_en, p.region, p.role, p.materials, p.products, p.phone,
+      ...(p.codes || []), ...(p.codes || []).map(c => MAP_DB.matNames[c])
+    ].join(" ").toLowerCase()]));
     function getFilteredPoints() {
       const q = state.query.trim().toLowerCase();
-      const synTokens = PRODUCT_SYNONYMS[q] || null;
-      return MAP_DB.points.filter(p => {
-        if (state.type && p.type !== state.type) return false;
-        if (state.onlyNewMat && !p.is_new_mat) return false;
-        if (state.tier && !(p.tiers || []).includes(state.tier)) return false;
-        if (state.region && p.region !== state.region) return false;
-        if (state.system && !(p.systems || []).includes(state.system)) return false;
-        if (state.productCode) {
-          const codes = p.codes || [];
-          const prObj = MAP_DB.products.find(x => x.code === state.productCode);
-          const prName = prObj ? prObj.name : "";
-          const hayP = (p.materials + " " + p.products).toLowerCase();
-          if (!codes.includes(state.productCode) && (!prName || !hayP.includes(prName.toLowerCase()))) return false;
-        }
-        if (q) {
-          const hay = [
-            p.name, p.brand, p.prov_zh, p.prov_en, p.city_zh, p.city_en,
-            p.town_zh, p.town_en, p.region, p.role, p.materials, p.products, p.phone,
-            (p.codes || []).join(" ")
-          ].join(" ").toLowerCase();
-          if (synTokens) {
-            if (!synTokens.some(tok => hay.includes(tok.toLowerCase()))) return false;
-          } else if (!hay.includes(q)) {
-            return false;
-          }
-        }
-        return true;
-      });
+      const terms = Object.hasOwn(PRODUCT_SYNONYMS,q) ? [q] : q.split(/\s+/).filter(Boolean);
+      const groups = terms.map(t => (Object.hasOwn(PRODUCT_SYNONYMS,t) ? PRODUCT_SYNONYMS[t] : [t])
+        .map(word => word.toLowerCase()));
+      return MAP_DB.points.filter(p =>
+        (!state.type || p.type === state.type) &&
+        (!state.onlyNewMat || p.is_new_mat) &&
+        (!state.tier || (p.tiers || []).includes(state.tier)) &&
+        (!state.region || p.region === state.region) &&
+        (!state.system || (p.systems || []).includes(state.system)) &&
+        (!state.productCode || (p.codes || []).includes(state.productCode)) &&
+        groups.every(words => words.some(word => searchIndex.get(p.id).includes(word)))
+      );
     }
 
     function buildPopupHtml(p) {
@@ -389,6 +399,8 @@
             <div style="margin-bottom:3px;color:#0f6268;font-weight:600;">☎ ${esc(p.phone || "见官网")}</div>
             <div style="margin-bottom:3px;"><strong>主营材料：</strong>${esc(p.materials || "全品类")}</div>
             <div style="color:#526568;font-size:11px;">${esc(p.products)}</div>
+            <div class="related">${(p.codes || []).filter(c => MAP_DB.matNames[c]).sort((a,b) => Number(b===state.productCode)-Number(a===state.productCode)).map(c =>
+              `<a href="./catalog.html?code=${encodeURIComponent(c)}">${esc(c)} · ${esc(MAP_DB.matNames[c])} →</a>`).join("")}</div>
             ${thumbsHtml}
             <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
               ${p.website && p.website.startsWith("http") ? `<a href="${esc(p.website)}" target="_blank" rel="noopener" style="display:inline-block;padding:4px 9px;background:#132e31;color:#fff;border-radius:6px;font-weight:600;font-size:11px;text-decoration:none;">厂家官网/资料 ↗</a>` : ""}
@@ -401,15 +413,27 @@
 
     function renderAll(autoFit = false) {
       const list = getFilteredPoints();
-      markersLayer.clearLayers();
-      Object.keys(markerById).forEach(k => delete markerById[k]);
+      const active = new Set(list.map(p => p.id));
+      for (const id of Object.keys(markerById)) {
+        if (!active.has(id)) {
+          markersLayer.removeLayer(markerById[id]);
+          delete markerById[id];
+        }
+      }
+      map.closePopup();
 
       let cntHub = 0, cntFactory = 0, cntDealer = 0, cntNewMat = 0;
       const coords = [];
       list.forEach(p => {
+        coords.push([p.lat, p.lng]);
+        if (p.type === "hub") cntHub++;
+        else {
+          if (p.type === "factory") cntFactory++; else cntDealer++;
+          if (p.is_new_mat) cntNewMat++;
+        }
+        if (markerById[p.id]) return;
         let m;
         if (p.type === "hub") {
-          cntHub++;
           m = L.marker([p.lat, p.lng], {
             icon: L.divIcon({
               className: "",
@@ -419,10 +443,9 @@
             zIndexOffset: 600
           });
         } else {
-          if (p.type === "factory") cntFactory++;
-          else cntDealer++;
+
           if (p.is_new_mat) {
-            cntNewMat++;
+
             // Special Purple Large Ring for New Materials / New Finishes / Non-traditional Craft
             m = L.circleMarker([p.lat, p.lng], {
               radius: 11,
@@ -443,10 +466,9 @@
             });
           }
         }
-        m.bindPopup(() => buildPopupHtml(p), { maxWidth: 340 });
+        m.bindPopup(() => buildPopupHtml(p), { maxWidth: Math.min(340, map.getSize().x - 60), maxHeight: Math.max(120,map.getSize().y - 110) });
         markersLayer.addLayer(m);
         markerById[p.id] = m;
-        coords.push([p.lat, p.lng]);
       });
 
       document.getElementById("statHub").textContent = cntHub;
@@ -461,6 +483,7 @@
       }
 
       const listEl = document.getElementById("pointsList");
+      if (state.listLimit <= 120) listEl.scrollTop = 0;
       if (!list.length) {
         listEl.innerHTML = `<div class="p-8 text-center text-xs text-[#526568]">无匹配厂家或点位，请尝试更换关键词或点击“重置全部筛选”。</div>`;
         return;
@@ -513,9 +536,29 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      const mobile = matchMedia("(max-width: 760px)");
+      const panel = document.getElementById("leftPanel");
+      const toggle = document.getElementById("togglePanelBtn");
+      function setPanel(open) {
+        state.panelOpen = open;
+        panel.classList.toggle("hidden", !open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.textContent = open ? "收起索引" : "筛选列表";
+        map?.invalidateSize();
+      }
+      function adapt() {
+        setPanel(!mobile.matches);
+        document.getElementById("layers").open = innerWidth > 1150;
+      }
+      adapt();
+      mobile.addEventListener("change", adapt);
       initMap();
       initFilters();
-      renderAll(false);
+      const code = new URLSearchParams(location.search).get("code");
+      if (MAP_DB.products.some(p => p.code === code)) {
+        state.productCode = document.getElementById("productSelect").value = code;
+      }
+      renderAll(Boolean(state.productCode) || mobile.matches);
 
       document.getElementById("searchInput").addEventListener("input", e => {
         state.query = e.target.value;
@@ -541,7 +584,7 @@
         document.getElementById("searchInput").value = q;
         document.getElementById("productSelect").value = "";
         renderAll(true);
-        showToast("已为您列出全国「" + q + "」全部高/中/经济档厂家");
+        showToast("已筛选「" + q + "」相关点位");
       });
 
       document.getElementById("typePills").addEventListener("click", e => {
@@ -574,7 +617,7 @@
             : "type-pill py-1.5 rounded-md text-[11px] font-semibold bg-[#edf3f3] text-[#132e31] hover:bg-[#dfeaea]";
         });
         renderAll(false);
-        map.flyTo([31.5, 111.5], 5, { duration: 0.7 });
+        map.fitBounds(MAP_DB.points.map(p => [p.lat,p.lng]), {padding:[24,24]});
       });
 
       document.getElementById("pointsList").addEventListener("click", e => {
@@ -588,8 +631,9 @@
         const p = MAP_DB.points.find(x => x.id === item.dataset.focusId);
         const m = markerById[item.dataset.focusId];
         if (p && m) {
-          map.flyTo([p.lat, p.lng], p.type === "hub" ? 11 : 12, { duration: 0.7 });
-          setTimeout(() => m.openPopup(), 450);
+          if (mobile.matches) setPanel(false);
+          map.setView([p.lat,p.lng], p.type === "hub" ? 11 : 12, {animate:false});
+          m.openPopup();
         }
       });
 
@@ -597,11 +641,12 @@
         const btn = e.target.closest("[data-jump]");
         if (!btn) return;
         const [lat, lng, z] = btn.dataset.jump.split(",").map(Number);
+        if (mobile.matches) setPanel(false);
         map.flyTo([lat, lng], z, { duration: 0.7 });
       });
 
       document.getElementById("resetViewBtn").addEventListener("click", () => {
-        map.flyTo([31.5, 111.5], 5, { duration: 0.7 });
+        map.fitBounds(MAP_DB.points.map(p => [p.lat,p.lng]), {padding:[24,24]});
       });
 
       document.getElementById("basemapSwitch").addEventListener("click", e => {
@@ -627,9 +672,7 @@
       });
 
       document.getElementById("togglePanelBtn").addEventListener("click", () => {
-        state.panelOpen = !state.panelOpen;
-        document.getElementById("leftPanel").classList.toggle("hidden", !state.panelOpen);
-        setTimeout(() => map.invalidateSize(), 220);
+        setPanel(!state.panelOpen);
       });
 
       document.getElementById("onlyNewMatBtn").addEventListener("click", () => {
