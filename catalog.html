@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>全国装饰材料采购图鉴 · 232项深化工程采购数据库（含新型饰面表皮与高科技新材料）</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="./assets/ui.css">
   <style>
     :root {
       --sidebar-bg: #132e31;
@@ -30,6 +30,13 @@
     .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(19, 46, 49, 0.22); border-color: #9cb9bc; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      @media(max-width:640px){
+      #detailModal>div>div:first-child {flex-wrap:wrap;padding:12px;gap:8px}
+      #detailModal>div>div:first-child>div:last-child {width:100%;justify-content:space-between}
+      #modalTitle {font-size:16px;line-height:1.3}
+      #modalBody {padding:12px;overflow-wrap:anywhere}
+      #matSearch {font-size:16px}
+    }
   </style>
 </head>
 <body class="min-h-screen overflow-x-hidden">
@@ -67,11 +74,11 @@
             </button>
             <button type="button" data-view="suppliers" class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm hover:bg-[#1c4146] transition text-left">
               <span>全国品牌与厂家</span>
-              <span class="text-xs px-1.5 py-0.5 rounded bg-white/10" id="navSupplierCount">143</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-white/10" id="navSupplierCount">173</span>
             </button>
             <button type="button" data-view="series" class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm hover:bg-[#1c4146] transition text-left">
               <span>系列与型录</span>
-              <span class="text-xs px-1.5 py-0.5 rounded bg-white/10">174</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-white/10">206</span>
             </button>
             <button type="button" data-view="shortlist" class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm hover:bg-[#1c4146] transition text-left">
               <span>我的选材清单</span>
@@ -82,7 +89,7 @@
 
         <!-- 15 Material Systems -->
         <div>
-          <div class="px-2.5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#7fa2a6]">19 大材料系统（含4大新材料）</div>
+          <div class="px-2.5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#7fa2a6]">20 大材料系统（含5大新材料）</div>
           <div id="systemNav" class="space-y-0.5 text-[13px]"></div>
         </div>
       </div>
@@ -107,9 +114,9 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <a href="./index.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0f6268] text-white hover:bg-[#132e31] transition no-underline">全国地图索引</a>
-          <button id="exportMaterialsBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#cbd8da] text-[#182729] hover:bg-[#eef4f4] transition">导出当前筛选 CSV</button>
-          <button id="exportSuppliersBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#cbd8da] text-[#182729] hover:bg-[#eef4f4] transition">供应商名录 CSV</button>
-          <button id="exportElectricalBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#132e31] text-white hover:bg-[#1e464a] transition">电气选型 CSV</button>
+          <button id="exportMaterialsBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#cbd8da] text-[#182729] hover:bg-[#eef4f4] transition">导出筛选材料 CSV</button>
+          <button id="exportSuppliersBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#cbd8da] text-[#182729] hover:bg-[#eef4f4] transition">导出筛选供应商 CSV</button>
+          <button id="exportElectricalBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#132e31] text-white hover:bg-[#1e464a] transition">导出筛选电气 CSV</button>
         </div>
       </header>
 
@@ -130,26 +137,26 @@
             <div class="bg-white rounded-xl border border-[#dce5e6] p-4">
               <div class="text-xs text-[#526568]">材料子项</div>
               <div class="text-2xl font-bold text-[#132e31] mt-1" id="kpiMaterials">232</div>
-              <div class="text-[11px] text-[#0f6268] mt-0.5">含32项高科技新材料</div>
+              <div class="text-[11px] text-[#0f6268] mt-0.5">含 50 项新材料与饰面</div>
             </div>
             <div class="bg-white rounded-xl border border-[#dce5e6] p-4">
               <div class="text-xs text-[#526568]">材料系统</div>
-              <div class="text-2xl font-bold text-[#132e31] mt-1">19</div>
-              <div class="text-[11px] text-[#526568] mt-0.5">15常规 + 4大新材料</div>
+              <div class="text-2xl font-bold text-[#132e31] mt-1">20</div>
+              <div class="text-[11px] text-[#526568] mt-0.5">15 常规 + 5 新材料与饰面</div>
             </div>
             <div class="bg-white rounded-xl border border-[#dce5e6] p-4">
               <div class="text-xs text-[#526568]">分档品牌候选</div>
-              <div class="text-2xl font-bold text-[#132e31] mt-1" id="kpiCandidates">1,638</div>
+              <div class="text-2xl font-bold text-[#132e31] mt-1" id="kpiCandidates">7,656</div>
               <div class="text-[11px] text-[#526568] mt-0.5">每项 高≥6 / 中≥11 / 经济≥16</div>
             </div>
             <div class="bg-white rounded-xl border border-[#dce5e6] p-4">
               <div class="text-xs text-[#526568]">全国核验供应商</div>
-              <div class="text-2xl font-bold text-[#0f6268] mt-1" id="kpiSuppliers">143</div>
+              <div class="text-2xl font-bold text-[#0f6268] mt-1" id="kpiSuppliers">173</div>
               <div class="text-[11px] text-[#526568] mt-0.5">含35家全国龙头及新材料厂</div>
             </div>
             <div class="bg-white rounded-xl border border-[#dce5e6] p-4 col-span-2 sm:col-span-1">
               <div class="text-xs text-[#526568]">公开系列与型录</div>
-              <div class="text-2xl font-bold text-[#132e31] mt-1" id="kpiSeries">174</div>
+              <div class="text-2xl font-bold text-[#132e31] mt-1" id="kpiSeries">206</div>
               <div class="text-[11px] text-[#526568] mt-0.5">附官网技术资料链接</div>
             </div>
           </div>
@@ -192,7 +199,7 @@
               </div>
             </div>
             <div class="flex items-center justify-between text-xs text-[#526568] pt-1 border-t border-[#eef3f3]">
-              <div class="flex flex-wrap items-center gap-2"><span>当前匹配 <strong id="matResultCount" class="text-[#132e31]">232</strong> 项材料（点击卡片查看技术卡与三档供应商）</span><button id="onlyNewTechBtn" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-teal-600 text-teal-800 bg-teal-50 hover:bg-teal-100 transition">✦ 仅看 4 大高科技新材料 (32)</button></div>
+              <div class="flex flex-wrap items-center gap-2"><span>当前匹配 <strong id="matResultCount" class="text-[#132e31]">232</strong> 项材料（点击卡片查看技术卡与三档供应商）</span><button id="onlyNewTechBtn" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-teal-600 text-teal-800 bg-teal-50 hover:bg-teal-100 transition">✦ 仅看新材料与饰面 (50)</button></div>
               <span id="matActiveSystemLabel" class="text-[#0f6268] font-medium">全部系统</span>
             </div>
           </div>
@@ -264,7 +271,7 @@
         <section id="view-suppliers" class="hidden space-y-5">
           <div>
             <span class="text-xs font-semibold tracking-widest text-[#0f6268] uppercase">VERIFIED NATIONAL SUPPLIER DIRECTORY</span>
-            <h2 class="text-2xl font-bold text-[#132e31] mt-1">全国已核验品牌与厂家名录（<span id="suppTotalHeader">143</span> 家）</h2>
+            <h2 class="text-2xl font-bold text-[#132e31] mt-1">全国已核验品牌与厂家名录（<span id="suppTotalHeader">173</span> 家）</h2>
             <p class="text-sm text-[#526568] mt-1">整合原珠三角124家名录 + 新增35家全国龙头及高科技新材料企业，均附可核对官网与公开业务电话。</p>
           </div>
           <div class="bg-white rounded-xl border border-[#dce5e6] p-4 space-y-3">
@@ -275,7 +282,7 @@
               </select>
               <button id="suppResetBtn" type="button" class="px-3 py-2 text-sm rounded-lg border border-[#cbd8da] text-[#526568] hover:bg-[#f4f7f7]">重置</button>
             </div>
-            <div class="text-xs text-[#526568]">共匹配 <strong id="suppResultCount" class="text-[#132e31]">143</strong> 家供应商</div>
+            <div class="text-xs text-[#526568]">共匹配 <strong id="suppResultCount" class="text-[#132e31]">173</strong> 家供应商</div>
           </div>
           <div id="suppliersGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
         </section>
@@ -284,12 +291,12 @@
         <section id="view-series" class="hidden space-y-5">
           <div>
             <span class="text-xs font-semibold tracking-widest text-[#0f6268] uppercase">OFFICIAL SERIES &amp; TECHNICAL CATALOGS</span>
-            <h2 class="text-2xl font-bold text-[#132e31] mt-1">可回查产品系列与官方型录（174 条）</h2>
+            <h2 class="text-2xl font-bold text-[#132e31] mt-1">可回查产品系列与官方型录（206 条）</h2>
             <p class="text-sm text-[#526568] mt-1">直接溯源至品牌官网产品中心或原厂技术数据表（TDS），下单前须逐件核对库存与项目参数。</p>
           </div>
           <div class="bg-white rounded-xl border border-[#dce5e6] p-4 flex flex-wrap items-center gap-3">
             <input id="seriesSearch" type="text" placeholder="搜索品牌、系列名、材料编号(如02.08)或说明..." class="flex-1 min-w-[240px] px-3 py-2 text-sm rounded-lg border border-[#cbd8da] focus:outline-none focus:border-[#0f6268]" />
-            <span class="text-xs text-[#526568]">匹配 <strong id="seriesResultCount" class="text-[#132e31]">174</strong> 条型录</span>
+            <span class="text-xs text-[#526568]">匹配 <strong id="seriesResultCount" class="text-[#132e31]">206</strong> 条型录</span>
           </div>
           <div class="bg-white rounded-xl border border-[#dce5e6] overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
@@ -360,6 +367,7 @@
           <h3 id="modalTitle" class="text-xl font-bold mt-0.5"></h3>
         </div>
         <div class="flex items-center gap-2 shrink-0">
+          <a id="locate" class="text-xs font-bold text-amber-300">地图找货源 →</a>
           <button id="modalStarBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition">☆ 加入选材清单</button>
           <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xl leading-none flex items-center justify-center">&times;</button>
         </div>
@@ -423,11 +431,17 @@
 
     try {
       const saved = localStorage.getItem("cn_materials_shortlist_v1");
-      if (saved) state.shortlist = JSON.parse(saved) || {};
+      if (saved) {
+        const items = JSON.parse(saved);
+        for (const {code} of DB.materials) {
+          const qty = items?.[code];
+          if (Number.isFinite(qty) && qty >= 0) state.shortlist[code] = qty;
+        }
+      }
     } catch (e) {}
 
     function saveShortlist() {
-      try { localStorage.setItem("cn_materials_shortlist_v1", JSON.stringify(state.shortlist)); } catch (e) {}
+      try { localStorage.setItem("cn_materials_shortlist_v1", JSON.stringify(state.shortlist)); } catch (e) { showToast("无法保存到浏览器，请及时导出清单"); }
       updateShortlistBadges();
     }
 
@@ -549,7 +563,7 @@
     function getFilteredMaterials() {
       const q = state.matQuery.trim().toLowerCase();
       return DB.materials.filter(m => {
-        if (state.onlyNewTech && !/^(16|17|18|19)\./.test(m.code)) return false;
+        if (state.onlyNewTech && !/^(16|17|18|19|20)\./.test(m.code)) return false;
         if (state.matSystem && m.system !== state.matSystem) return false;
         if (state.matRegion) {
           const hubStr = (m.national_hubs + " " + m.national_markets).toLowerCase();
@@ -563,7 +577,7 @@
         }
         if (q) {
           const hay = [m.code, m.name, m.system, m.spec, m.high_brands, m.mid_brands, m.eco_brands, m.national_hubs, m.national_markets, m.public_series].join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
+          if (!q.split(/\s+/).every(term => hay.includes(term))) return false;
         }
         return true;
       });
@@ -614,6 +628,8 @@
     function openMaterialModal(code) {
       const m = DB.materials.find(x => x.code === code);
       if (!m) return;
+      document.getElementById("locate").href = "./index.html?code=" + encodeURIComponent(code);
+      document.getElementById("modalBody").scrollTop = 0;
       state.modalCode = code;
       state.modalTier = "高档";
       renderModalContent(m);
@@ -806,16 +822,20 @@
     }
 
     // ── View 3: Electrical ──
-    function renderElectrical() {
+    function filterElectrical() {
       const q = state.elecQuery.trim().toLowerCase();
-      const list = DB.electrical.filter(e => {
+      return DB.electrical.filter(e => {
         if (state.elecCat && e["类别"] !== state.elecCat) return false;
         if (q) {
           const hay = Object.values(e).join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
+          if (!q.split(/\s+/).every(term => hay.includes(term))) return false;
         }
         return true;
       });
+    }
+
+    function renderElectrical() {
+      const list = filterElectrical();
       document.getElementById("elecGrid").innerHTML = list.map(e => `
         <div class="bg-white rounded-xl border border-[#dce5e6] p-4 space-y-2.5">
           <div class="flex items-start justify-between gap-2">
@@ -839,16 +859,20 @@
     }
 
     // ── View 4: Suppliers ──
-    function renderSuppliers() {
+    function filterSuppliers() {
       const q = state.suppQuery.trim().toLowerCase();
-      const list = DB.suppliers.filter(s => {
+      return DB.suppliers.filter(s => {
         if (state.suppRegion && s["所属大区"] !== state.suppRegion) return false;
         if (q) {
           const hay = Object.values(s).join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
+          if (!q.split(/\s+/).every(term => hay.includes(term))) return false;
         }
         return true;
       });
+    }
+
+    function renderSuppliers() {
+      const list = filterSuppliers();
       document.getElementById("suppResultCount").textContent = list.length;
       document.getElementById("suppliersGrid").innerHTML = list.map(s => {
         const codes = extractCodesFromText(s["全部已关联材料"]).filter(c => DB.thumbs && DB.thumbs[c]).slice(0, 4);
@@ -977,12 +1001,12 @@
             <div class="flex flex-wrap items-center gap-3 shrink-0">
               <div class="flex items-center gap-1.5 text-xs">
                 <span class="text-[#526568]">预估工程量</span>
-                <input type="number" min="0" step="10" data-qty-code="${esc(code)}" value="${qty}" class="w-24 px-2 py-1.5 rounded-lg border border-[#cbd8da] text-right font-semibold text-[#132e31]" />
+                <input type="number" min="0" step="any" data-qty-code="${esc(code)}" value="${qty}" class="w-24 px-2 py-1.5 rounded-lg border border-[#cbd8da] text-right font-semibold text-[#132e31]" />
                 <span class="text-[#526568]">${esc(m.unit || "单位")}</span>
               </div>
               <div class="text-right min-w-[130px]">
                 <div class="text-[11px] text-[#526568]">估算小计</div>
-                <div class="text-sm font-bold text-[#0f6268]">¥${Math.round(low).toLocaleString()} – ¥${Math.round(high).toLocaleString()}</div>
+                <div data-subtotal class="text-sm font-bold text-[#0f6268]">¥${Math.round(low).toLocaleString()} – ¥${Math.round(high).toLocaleString()}</div>
               </div>
               <button type="button" data-remove-code="${esc(code)}" class="px-2.5 py-1.5 rounded-lg text-xs border border-rose-200 text-rose-700 hover:bg-rose-50">移除</button>
             </div>
@@ -998,6 +1022,10 @@
       updateShortlistBadges();
       renderMaterials();
 
+      openMaterialModal(new URLSearchParams(location.search).get("code"));
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") document.getElementById("closeModalBtn").click();
+      });
       // Sidebar main views
       document.getElementById("mainNav").addEventListener("click", e => {
         const btn = e.target.closest(".nav-btn");
@@ -1140,12 +1168,29 @@
         state.projectFactor = Number(e.target.value) || 1.0;
         renderShortlist();
       });
+      document.getElementById("shortlistContainer").addEventListener("change", e => {
+        if (e.target.matches("[data-qty-code]")) e.target.value = state.shortlist[e.target.dataset.qtyCode];
+      });
       document.getElementById("shortlistContainer").addEventListener("input", e => {
         const inp = e.target.closest("[data-qty-code]");
         if (inp) {
           state.shortlist[inp.dataset.qtyCode] = Math.max(0, Number(inp.value) || 0);
           saveShortlist();
-          renderShortlist();
+          // Keep the active input mounted so typing and decimal entry retain focus.
+          let low = 0, high = 0;
+          for (const m of DB.materials) {
+            const units = (state.shortlist[m.code] || 0) * state.projectFactor;
+            const l = units * (Number(m.price_low) || 0);
+            const h = units * (Number(m.price_high) || 0);
+            low += l;
+            high += h;
+            if (m.code === inp.dataset.qtyCode) {
+              inp.closest("#shortlistContainer > div").querySelector("[data-subtotal]").textContent =
+                `¥${Math.round(l).toLocaleString()} – ¥${Math.round(h).toLocaleString()}`;
+            }
+          }
+          document.getElementById("shortlistBudgetRange").textContent =
+            `¥${Math.round(low).toLocaleString()} – ¥${Math.round(high).toLocaleString()}`;
         }
       });
       document.getElementById("shortlistContainer").addEventListener("click", e => {
@@ -1172,14 +1217,14 @@
         downloadCSV(
           "全国装饰材料供应商名录.csv",
           ["企业或品牌", "所属大区", "地区及业务入口", "供货角色", "公开业务电话", "官网", "关联材料", "核查状态"],
-          DB.suppliers.map(s => [s["企业或品牌"], s["所属大区"], s["地区及业务入口"], s["供货角色"], s["公开业务电话"], s["官网或企业网站"], s["全部已关联材料"], s["核查状态"]])
+          filterSuppliers().map(s => [s["企业或品牌"], s["所属大区"], s["地区及业务入口"], s["供货角色"], s["公开业务电话"], s["官网或企业网站"], s["全部已关联材料"], s["核查状态"]])
         );
       });
       document.getElementById("exportElectricalBtn").addEventListener("click", () => {
         downloadCSV(
           "全国工程电气选型表.csv",
           ["编号", "类别", "选型项", "适用场景", "询价及送审规格", "验样及交付核对", "品牌候选", "公开电话"],
-          DB.electrical.map(e => [e["编号"], e["类别"], e["选型项"], e["适用场景"], e["询价及送审规格"], e["验样及交付核对"], e["品牌候选"], e["公开电话"]])
+          filterElectrical().map(e => [e["编号"], e["类别"], e["选型项"], e["适用场景"], e["询价及送审规格"], e["验样及交付核对"], e["品牌候选"], e["公开电话"]])
         );
       });
       document.getElementById("exportShortlistBtn").addEventListener("click", () => {
